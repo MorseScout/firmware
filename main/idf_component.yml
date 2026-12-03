@@ -1,0 +1,15 @@
+## IDF Component Manager Manifest — main component
+dependencies:
+  idf:
+    version: ">=5.3.0"
+
+  ## LVGL 9.5 — EEZ Studio targets 9.5.x; esp_lvgl_port 2.8.0 declares >=8,<10 (compatible)
+  lvgl/lvgl:
+    version: "9.5.*"
+    public: true
+
+  ## Wi-Fi 6 via ESP32-C6 co-processor over SDIO
+  espressif/esp_wifi_remote:
+    version: "^1.6.1"
+  espressif/esp_hosted:
+    version: "^2.12.9"

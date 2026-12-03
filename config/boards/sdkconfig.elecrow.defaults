@@ -1,0 +1,181 @@
+# Elecrow CrowPanel Advanced 7-inch PCB V1.1
+# Generated from 10_lvgl_demo_v9 example baseline + board-specific overrides.
+# Run "idf.py menuconfig" to adjust; do not edit the auto-generated sdkconfig directly.
+
+# Target
+CONFIG_APP_BOARD_ELECROW=y
+# CONFIG_APP_BOARD_WAVESHARE is not set
+CONFIG_IDF_TARGET="esp32p4"
+CONFIG_ESP32P4_SELECTS_REV_LESS_V3=y
+CONFIG_ESP32P4_REV_MIN_1=y
+# Rev v1.x silicon CPLL tops at 360 MHz; 400 MHz is v3.x-only
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_360=y
+
+# Flash: 16 MiB, confirmed by target boot log
+CONFIG_ESPTOOLPY_FLASHMODE_QIO=y
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+CONFIG_ESPTOOLPY_FLASHFREQ_80M=y
+
+# Retain partition table offset 0xC000.
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="config/partitions/elecrow.csv"
+CONFIG_PARTITION_TABLE_OFFSET=0xC000
+
+# Compiler
+CONFIG_COMPILER_OPTIMIZATION_PERF=y
+
+# PSRAM: 32 MB stacked in ESP32-P4NRW32 package
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_SPEED_200M=y
+CONFIG_SPIRAM_XIP_FROM_PSRAM=y
+# Skip the full PSRAM boot memory test to reduce power-on latency. Runtime
+# allocation and health monitoring still detect operational memory failures.
+# CONFIG_SPIRAM_MEMTEST is not set
+# Push malloc() >=64 B to PSRAM: the EEZ/LVGL widget tree (11 screens, clib
+# malloc) otherwise drains internal RAM to ~12 KB and ESP-Hosted SDIO cannot
+# allocate its transport buffers/task stacks when Wi-Fi starts.
+CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL=64
+CONFIG_SPIRAM_MALLOC_RESERVE_INTERNAL=65536
+# Allow EXT_RAM_BSS_ATTR statics (QRM sessions, Wi-Fi models) in PSRAM;
+# only explicitly-attributed variables move, the rest of .bss stays internal.
+CONFIG_SPIRAM_ALLOW_BSS_SEG_EXTERNAL_MEMORY=y
+
+# L2 cache (required for PSRAM + MIPI-DSI display performance)
+CONFIG_CACHE_L2_CACHE_256KB=y
+CONFIG_CACHE_L2_CACHE_LINE_128B=y
+
+# FreeRTOS
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=10240
+CONFIG_FREERTOS_HZ=1000
+CONFIG_FREERTOS_VTASKLIST_INCLUDE_COREID=y
+CONFIG_FREERTOS_GENERATE_RUN_TIME_STATS=y
+
+# Runtime diagnostics are compiled in but remain inactive unless enabled by
+# the external device configuration. Set to n for the Phase 3 rollback path.
+CONFIG_APP_DIAGNOSTICS=y
+
+# Apply validated runtime pin mappings; keep bring-up self-tests release-gated.
+# CONFIG_APP_RUNTIME_EXTERNAL_CONTROL_OVERRIDES is not set
+# CONFIG_APP_DEVELOPMENT_SELF_TESTS is not set
+# Custom board does not populate or use the industrial buses.
+# CONFIG_USE_CAN is not set
+# CONFIG_USE_RS485 is not set
+
+# LVGL v9
+CONFIG_LV_USE_CLIB_MALLOC=y
+CONFIG_LV_USE_CLIB_STRING=y
+CONFIG_LV_USE_CLIB_SPRINTF=y
+CONFIG_LV_DEF_REFR_PERIOD=15
+CONFIG_LV_OS_FREERTOS=y
+CONFIG_LV_DRAW_SW_DRAW_UNIT_CNT=2
+# CONFIG_LV_ATTRIBUTE_FAST_MEM_USE_IRAM is not set
+CONFIG_LV_FONT_MONTSERRAT_8=y
+CONFIG_LV_FONT_MONTSERRAT_10=y
+CONFIG_LV_FONT_MONTSERRAT_12=y
+CONFIG_LV_FONT_MONTSERRAT_14=y
+CONFIG_LV_FONT_MONTSERRAT_16=y
+CONFIG_LV_FONT_MONTSERRAT_18=y
+CONFIG_LV_FONT_MONTSERRAT_20=y
+CONFIG_LV_FONT_MONTSERRAT_22=y
+CONFIG_LV_FONT_MONTSERRAT_24=y
+CONFIG_LV_FONT_MONTSERRAT_26=y
+CONFIG_LV_FONT_MONTSERRAT_28=y
+CONFIG_LV_FONT_MONTSERRAT_30=y
+CONFIG_LV_FONT_MONTSERRAT_32=y
+CONFIG_LV_FONT_MONTSERRAT_34=y
+CONFIG_LV_FONT_MONTSERRAT_36=y
+CONFIG_LV_FONT_MONTSERRAT_38=y
+CONFIG_LV_FONT_MONTSERRAT_40=y
+CONFIG_LV_FONT_MONTSERRAT_42=y
+CONFIG_LV_FONT_MONTSERRAT_44=y
+CONFIG_LV_FONT_MONTSERRAT_46=y
+CONFIG_LV_FONT_MONTSERRAT_48=y
+CONFIG_LV_USE_SPAN=y
+# CONFIG_LV_USE_SYSMON is not set
+# CONFIG_LV_USE_PERF_MONITOR is not set
+# CONFIG_LV_BUILD_EXAMPLES is not set
+# CONFIG_LV_BUILD_DEMOS is not set
+CONFIG_LV_USE_FS_POSIX=y
+CONFIG_LV_FS_POSIX_LETTER=83
+CONFIG_LV_FS_POSIX_PATH="/sdcard"
+CONFIG_LV_FS_POSIX_CACHE_SIZE=512
+
+# FatFs removable-media interoperability. exFAT itself is enabled in the
+# project-local FatFs component; keep its required runtime options explicit.
+CONFIG_FATFS_LFN_HEAP=y
+CONFIG_FATFS_MAX_LFN=255
+CONFIG_FATFS_API_ENCODING_UTF_8=y
+CONFIG_FATFS_USE_DYN_BUFFERS=y
+CONFIG_FATFS_ALLOC_PREFER_EXTRAM=y
+CONFIG_FATFS_USE_LABEL=y
+
+# Explicit plaintext development policy.
+# CONFIG_SECURE_FLASH_ENC_ENABLED is not set
+# CONFIG_NVS_ENCRYPTION is not set
+# CONFIG_SECURE_BOOT is not set
+
+# Task watchdog (hardware TWDT as failsafe)
+CONFIG_ESP_TASK_WDT_EN=y
+CONFIG_ESP_TASK_WDT_TIMEOUT_S=60
+
+# RTC backup hardware unverified; do not enable charging.
+# CONFIG_ESP_VBAT_INIT_AUTO is not set
+CONFIG_RTC_CLK_SRC_INT_RC=y
+
+# ESP-IDF experimental features (needed for some ESP32-P4 drivers)
+CONFIG_IDF_EXPERIMENTAL_FEATURES=y
+
+# Wi-Fi 6: ESP32-P4 host controls the on-board ESP32-C6 co-processor over SDIO.
+# Pinout and reset GPIO match Elecrow CrowPanel Advanced 7-inch PCB V1.1.
+CONFIG_ESP_WIFI_SOFTAP_SUPPORT=n
+CONFIG_ESP_HOSTED_ENABLED=y
+CONFIG_SLAVE_IDF_TARGET_ESP32C6=y
+CONFIG_ESP_HOSTED_CP_TARGET_ESP32C6=y
+CONFIG_ESP_HOSTED_P4_DEV_BOARD_NONE=y
+CONFIG_ESP_HOSTED_SDIO_HOST_INTERFACE=y
+CONFIG_ESP_HOSTED_IDF_SLAVE_TARGET="esp32c6"
+CONFIG_ESP_HOSTED_SDIO_RESET_ACTIVE_HIGH=y
+CONFIG_ESP_HOSTED_SDIO_GPIO_RESET_SLAVE=32
+# Application recovery UI owns failures; transport must not create reboot loops.
+CONFIG_ESP_HOSTED_TRANSPORT_RESTART_ON_FAILURE=n
+CONFIG_ESP_HOSTED_HOST_RESTART_NO_COMMUNICATION_WITH_SLAVE=n
+CONFIG_ESP_HOSTED_SDIO_4_BIT_BUS=y
+CONFIG_ESP_HOSTED_SDIO_BUS_WIDTH=4
+CONFIG_ESP_HOSTED_SDIO_CLOCK_FREQ_KHZ=10000
+CONFIG_ESP_HOSTED_SDIO_PIN_CMD=19
+CONFIG_ESP_HOSTED_SDIO_PIN_CLK=18
+CONFIG_ESP_HOSTED_SDIO_PIN_D0=17
+CONFIG_ESP_HOSTED_SDIO_PRIV_PIN_D1_4BIT_BUS=16
+CONFIG_ESP_HOSTED_SDIO_PIN_D2=15
+CONFIG_ESP_HOSTED_SDIO_PIN_D3=14
+CONFIG_ESP_HOSTED_SDIO_PIN_D1=16
+CONFIG_ESP_HOSTED_PRIV_SDIO_PIN_CMD_SLOT_1=19
+CONFIG_ESP_HOSTED_PRIV_SDIO_PIN_CLK_SLOT_1=18
+CONFIG_ESP_HOSTED_PRIV_SDIO_PIN_D0_SLOT_1=17
+CONFIG_ESP_HOSTED_PRIV_SDIO_PIN_D1_4BIT_BUS_SLOT_1=16
+CONFIG_ESP_HOSTED_PRIV_SDIO_PIN_D2_4BIT_BUS_SLOT_1=15
+CONFIG_ESP_HOSTED_PRIV_SDIO_PIN_D3_4BIT_BUS_SLOT_1=14
+CONFIG_ESP_HOSTED_SDIO_TX_Q_SIZE=20
+CONFIG_ESP_HOSTED_SDIO_RX_Q_SIZE=20
+CONFIG_ESP_HOSTED_SDIO_OPTIMIZATION_RX_STREAMING_MODE=y
+CONFIG_ESP_HOSTED_USE_MEMPOOL=n
+# SDIO transport buffers in internal DMA RAM. PSRAM-backed buffers
+# (ESP_HOSTED_MEMPOOL_PREFER_SPIRAM=y) worked before flash encryption but
+# produce corrupt streaming reads once FE is enabled on the P4 (garbage
+# len/offset at "Open data path"); internal RAM headroom is sufficient since
+# SPIRAM_MALLOC_ALWAYSINTERNAL=64.
+# CONFIG_ESP_HOSTED_MEMPOOL_PREFER_SPIRAM is not set
+# Hosted task *stacks* (not DMA buffers) to PSRAM: ~28.7 KB internal saved
+# (sdio_read/process_rx/write + rpc_rx/tx use hardcoded 5 KB stacks in
+# port_esp_hosted_host_os.h, plus sdio_rx_buf 3 KB). Stacks are CPU-only via
+# cache, so the FE/SDMMC-DMA coherency gotcha above does not apply.
+CONFIG_ESP_HOSTED_DFLT_TASK_FROM_SPIRAM=y
+CONFIG_ESP_WIFI_REMOTE_ENABLED=y
+CONFIG_ESP_WIFI_REMOTE_LIBRARY_HOSTED=y
+CONFIG_ESP_WIFI_REMOTE_EAP_ENABLED=y
+# Computer Link (ADR 0006): J16 composite USB device with one HID keyboard
+# interface and one MIDI interface. MIDI is served by components/usb_link's
+# own class driver: esp_tinyusb 3.0.1's built-in MIDI driver has 64-byte FIFOs
+# and cannot open the 512-byte high-speed bulk endpoint.
+CONFIG_TINYUSB_HID_COUNT=1
+CONFIG_TINYUSB_MIDI_COUNT=0

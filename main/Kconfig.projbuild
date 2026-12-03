@@ -1,0 +1,119 @@
+menu "Application Configuration"
+
+    choice APP_BOARD
+        prompt "Target board"
+        help
+            Select exactly one physical board. Normal builds set this through
+            the explicit BOARD_PROFILE CMake cache value and matching defaults.
+
+        config APP_BOARD_WAVESHARE
+            bool "WaveShare ESP32-P4-WIFI6-Touch-LCD-7B"
+
+        config APP_BOARD_ELECROW
+            bool "Elecrow CrowPanel Advanced 7-inch"
+    endchoice
+
+    config APP_DIAGNOSTICS
+        bool "Compile device diagnostics service"
+        default y
+        help
+            Compile the bounded Phase-3 passive diagnostics and trace service.
+            Runtime diagnostics still default off and require authorization in
+            /spiflash/device_config.json. Disable this option as the Phase-3
+            rollback gate; normal error logs and heap protection remain active.
+
+    config APP_RUNTIME_EXTERNAL_CONTROL_OVERRIDES
+        bool "Apply validated external-control descriptors at runtime"
+        default n
+        help
+            Permit the accepted hardware section in /spiflash/device_config.json
+            to supply the immutable GPIO/ADC/wake descriptor used for this boot.
+            The custom-io-v1 validator rejects reserved pins, unsupported roles,
+            duplicate assignments, incompatible ADC channels, and invalid wake pins.
+            Missing or rejected hardware configuration uses compiled safe defaults.
+
+    config APP_DEVELOPMENT_SELF_TESTS
+        bool "Permit development-only self-test runners"
+        default n
+        help
+            Permit explicitly authorized bring-up self-tests such as the PKCS#12
+            fixture runner. Runtime diagnostics authorization and the fixture's
+            explicit trigger are still required. Never enable in production.
+
+    config USE_RS485
+        bool "Enable RS485 on GPIO26/GPIO27 (legacy WaveShare only, unused)"
+        depends on APP_BOARD_WAVESHARE
+        default n
+        help
+            Legacy WaveShare ESP32-P4-WIFI6-Touch-LCD-7B hardware only. Morse
+            Scout does not use RS485; keep this disabled. Enables the RS485
+            half-duplex driver on GPIO26 (TX) and GPIO27 (RX) through the
+            THVD1406DR/MAX13487EESA+ transceiver (U11, H9 header). The Elecrow
+            board has no RS485.
+
+    config USE_CAN
+        bool "Enable CAN/TWAI on GPIO22/GPIO21 (legacy WaveShare only, unused)"
+        depends on APP_BOARD_WAVESHARE
+        default n
+        help
+            Legacy WaveShare ESP32-P4-WIFI6-Touch-LCD-7B hardware only. Morse
+            Scout does not use CAN; keep this disabled. Enables the TWAI/CAN
+            driver on GPIO22 (TX to TJA1051T U14) and GPIO21 (RX). The Elecrow
+            board has no CAN; GPIO21/GPIO22 carry its I2S audio.
+
+    config CAN_BITRATE_BPS
+        int "CAN bit rate (bps)"
+        depends on USE_CAN
+        default 500000
+        range 100000 1000000
+        help
+            CAN bus bit rate. Standard values: 125000, 250000, 500000, 1000000.
+
+    config RS485_BAUD_RATE
+        int "RS485 baud rate (bps)"
+        depends on USE_RS485
+        default 115200
+        help
+            RS485 UART baud rate in bits per second.
+
+    config SDMMC_HIGH_SPEED
+        bool "Enable SDMMC high-speed mode (40 MHz)"
+        default y
+        help
+            Enable SDMMC 40 MHz high-speed mode. Disable to use default 20 MHz.
+
+    config BATTERY_MONITOR_INTERVAL_MS
+        int "Battery monitor polling interval (ms)"
+        default 60000
+        range 1000 60000
+        help
+            How often the battery ADC is sampled and battery state published to the UI.
+
+    config BATTERY_LOW_THRESHOLD_MV
+        int "Low battery warning threshold (mV)"
+        default 3300
+        range 3000 3700
+        help
+            Battery voltage at which a low-battery warning event is posted to the UI.
+
+    config HEAP_WARN_THRESHOLD_KB
+        int "Internal heap warning threshold (KB)"
+        default 32
+        help
+            Log a warning when free internal heap drops below this value.
+
+    config HEAP_CRITICAL_THRESHOLD_KB
+        int "Internal heap critical reboot threshold (KB)"
+        default 8
+        help
+            Trigger a preventive reboot when free internal heap drops below this value
+            to avoid a heap-exhaustion crash.
+
+endmenu
+
+# esp_wifi_remote 1.6.1 ships Kconfig.idf_v6.0.in and Kconfig.idf_v6.1.in,
+# but ESP-IDF 6.0.1 expands ESP_IDF_VERSION to "6.0.1". The component's
+# exact-version orsource therefore skips its IDF 6.0 Wi-Fi/target symbols.
+# Source the matching 6.0 definitions from the project until the component
+# publishes a 6.0.1 include or changes to major.minor matching.
+orsource "../managed_components/espressif__esp_wifi_remote/Kconfig.idf_v6.0.in"

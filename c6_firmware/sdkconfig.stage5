@@ -1,0 +1,48 @@
+# ESP32-C6 co-processor config for Wi-Fi Stage 5.
+#
+# Layered on top of the upstream ESP-Hosted project's sdkconfig.defaults +
+# sdkconfig.defaults.esp32c6 (see build_c6_firmware.ps1, which passes all three to
+# SDKCONFIG_DEFAULTS in order).
+
+# WPA2/WPA3-Enterprise: compiles the esp_eap_client_* RPC handlers into the
+# C6 firmware (upstream slave_wifi_enterprise.c). The upstream sdkconfig.defaults explicitly
+# sets this to `n`, so it must be re-enabled here.
+#
+# This is what Stage 4 turned on to get PEAP, and what Stage 5's EAP-TLS
+# (esp_eap_client_set_certificate_and_key) rides on. Without it the host's
+# enterprise capability probe fails and the UI disables enterprise entirely
+# (AL-FR-120).
+CONFIG_ESP_WIFI_ENTERPRISE_SUPPORT=y
+CONFIG_ESP_HOSTED_ALLOW_FULL_APP_DESC=y
+
+# Custom RPC / peer-data-transfer channel (Stage 5 "Accept at Runtime").
+#
+# Provides the bidirectional esp_hosted_send_custom_data() /
+# esp_hosted_register_custom_callback() API on BOTH the P4 host and the C6, which the
+# TOFU certificate probe/pin messages use. This is a first-class Espressif
+# feature with an official example (examples/host_peer_data_transfer), so the
+# probe needs no protobuf changes and no new core RPCs.
+#
+# Must be enabled on the HOST as well (CONFIG_ESP_HOSTED_ENABLE_PEER_DATA_TRANSFER
+# in the P4's sdkconfig) — the host maps it to H_PEER_DATA_TRANSFER.
+CONFIG_ESP_HOSTED_ENABLE_PEER_DATA_TRANSFER=y
+
+# The upstream demo that ships with the peer-data feature. We provide our own
+# handlers; the demo would just add noise and a message-ID collision risk.
+CONFIG_EXAMPLE_PEER_DATA_TRANSFER=n
+
+# 802.11k (RRM) + 802.11v (BTM/WNM) — network-assisted roaming.
+#
+# The production Wi-Fi is a UniFi network with BSS Transition (802.11v) enabled:
+# the controller asks clients to move between APs/bands via BTM Request frames.
+# A client that does not advertise 802.11v support ignores those requests, and
+# the controller then DEAUTHENTICATES it to force the move (observed as repeated
+# reason-2 disconnects, before EAP, so RADIUS is silent).
+#
+# This compiles the RRM/WNM handlers into the C6 supplicant so it responds to
+# BTM requests and roams gracefully instead of being kicked. The host must also
+# set rm_enabled + btm_enabled in the STA config (and NOT pin a BSSID, which
+# defeats BTM). RRM/WNM sub-options default to y once this is on.
+#
+# It is also the foundation for the device's planned mobile roaming.
+CONFIG_ESP_WIFI_11KV_SUPPORT=y

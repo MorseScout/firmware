@@ -1,0 +1,11 @@
+## Computer Link (ADR 0006).
+## The dependency is unconditional so that every build directory resolves the
+## same dependencies.lock and managed_components/. The component manager deletes
+## managed components the current build does not use, so a build-specific
+## dependency would be removed and downloaded again on every switch between
+## builds. Only Elecrow builds compile code that calls the stack.
+dependencies:
+  idf:
+    version: ">=6.0.0"
+  espressif/esp_tinyusb:
+    version: "^3.0.1"

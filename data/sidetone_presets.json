@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "presets": [
+    {
+      "id": "sine",
+      "name": "Sine",
+      "description": "Clean phase-continuous sine with raised-cosine keying.",
+      "waveform": "additive",
+      "frequencyHz": 700,
+      "volumePermille": 1000,
+      "envelope": {
+        "ditAttackMs": 8,
+        "ditDecayMs": 8,
+        "dahAttackMs": 8,
+        "dahDecayMs": 10
+      },
+      "keepalive": {
+        "enabled": true,
+        "amplitude": 64
+      },
+      "filter": {
+        "lowpassShift": 0,
+        "stages": 0,
+        "softLimit": false,
+        "asymmetryPermille": 0
+      },
+      "harmonics": [
+        { "multiple": 1, "gainPermille": 1000, "phaseDegrees": 0 }
+      ]
+    },
+    {
+      "id": "tubesoft",
+      "name": "TubeSoft",
+      "description": "Warm sine with low-order harmonics and a soft audio path.",
+      "waveform": "additive",
+      "frequencyHz": 700,
+      "volumePermille": 1000,
+      "envelope": {
+        "ditAttackMs": 5,
+        "ditDecayMs": 14,
+        "dahAttackMs": 5,
+        "dahDecayMs": 16
+      },
+      "keepalive": {
+        "enabled": true,
+        "amplitude": 48
+      },
+      "filter": {
+        "lowpassShift": 3,
+        "stages": 2,
+        "softLimit": true,
+        "asymmetryPermille": 0
+      },
+      "harmonics": [
+        { "multiple": 1, "gainPermille": 1000, "phaseDegrees": 0 },
+        { "multiple": 2, "gainPermille": 250, "phaseDegrees": 0 },
+        { "multiple": 3, "gainPermille": 63, "phaseDegrees": 0 }
+      ]
+    },
+    {
+      "id": "tentech",
+      "name": "Ten-Tech",
+      "description": "470 Hz base with dominant second harmonic for a Ten-Tech-like monitor tone.",
+      "waveform": "additive",
+      "frequencyHz": 470,
+      "volumePermille": 1000,
+      "envelope": {
+        "ditAttackMs": 18,
+        "ditDecayMs": 10,
+        "dahAttackMs": 18,
+        "dahDecayMs": 10
+      },
+      "keepalive": {
+        "enabled": true,
+        "amplitude": 48
+      },
+      "filter": {
+        "lowpassShift": 2,
+        "stages": 1,
+        "softLimit": true,
+        "asymmetryPermille": 0
+      },
+      "harmonics": [
+        { "multiple": 1, "gainPermille": 420, "phaseDegrees": 0 },
+        { "multiple": 2, "gainPermille": 600, "phaseDegrees": 0 },
+        { "multiple": 3, "gainPermille": 170, "phaseDegrees": 0 },
+        { "multiple": 4, "gainPermille": 110, "phaseDegrees": 0 },
+        { "multiple": 6, "gainPermille": 50, "phaseDegrees": 0 }
+      ]
+    },
+    {
+      "id": "yaesu",
+      "name": "Yaesu",
+      "description": "Measured Yaesu-style 550 Hz tone with subtle harmonic warmth.",
+      "waveform": "additive",
+      "frequencyHz": 550,
+      "volumePermille": 1000,
+      "envelope": {
+        "ditAttackMs": 5,
+        "ditDecayMs": 5,
+        "dahAttackMs": 5,
+        "dahDecayMs": 5
+      },
+      "keepalive": {
+        "enabled": true,
+        "amplitude": 48
+      },
+      "filter": {
+        "lowpassShift": 1,
+        "stages": 1,
+        "softLimit": false,
+        "asymmetryPermille": 0
+      },
+      "harmonics": [
+        { "multiple": 1, "gainPermille": 1000, "phaseDegrees": 0 },
+        { "multiple": 2, "gainPermille": 55, "phaseDegrees": 171 },
+        { "multiple": 3, "gainPermille": 3, "phaseDegrees": -36 }
+      ]
+    },
+    {
+      "id": "chicken",
+      "name": "Chicken",
+      "description": "Comic cluck sidetone with harmonics, AM, pitch glide, and a transient.",
+      "waveform": "chicken",
+      "frequencyHz": 640,
+      "volumePermille": 1000,
+      "envelope": {
+        "ditAttackMs": 12,
+        "ditDecayMs": 38,
+        "dahAttackMs": 12,
+        "dahDecayMs": 38
+      },
+      "keepalive": {
+        "enabled": true,
+        "amplitude": 48
+      },
+      "filter": {
+        "lowpassShift": 2,
+        "stages": 1,
+        "softLimit": true,
+        "asymmetryPermille": 0
+      },
+      "modulation": {
+        "enabled": true,
+        "frequencyHz": 225,
+        "depthPermille": 450,
+        "secondDepthPermille": 175,
+        "glideMs": 38,
+        "glidePermille": 420,
+        "transientMs": 28,
+        "transientGainPermille": 700
+      },
+      "harmonics": [
+        { "multiple": 1, "gainPermille": 1000, "phaseDegrees": 0 },
+        { "multiple": 2, "gainPermille": 100, "phaseDegrees": 0 },
+        { "multiple": 3, "gainPermille": 80, "phaseDegrees": 0 },
+        { "multiple": 5, "gainPermille": 50, "phaseDegrees": 0 },
+        { "multiple": 7, "gainPermille": 40, "phaseDegrees": 0 }
+      ]
+    },
+    {
+      "id": "vintage",
+      "name": "Vintage",
+      "description": "Warm sine-based monitor tone with subtle harmonics and mild smoothing.",
+      "waveform": "additive",
+      "frequencyHz": 700,
+      "volumePermille": 1000,
+      "envelope": {
+        "ditAttackMs": 6,
+        "ditDecayMs": 10,
+        "dahAttackMs": 6,
+        "dahDecayMs": 12
+      },
+      "keepalive": {
+        "enabled": true,
+        "amplitude": 48
+      },
+      "filter": {
+        "lowpassShift": 3,
+        "stages": 1,
+        "softLimit": true,
+        "asymmetryPermille": 6
+      },
+      "harmonics": [
+        { "multiple": 1, "gainPermille": 1000, "phaseDegrees": 0 },
+        { "multiple": 2, "gainPermille": 31, "phaseDegrees": 0 },
+        { "multiple": 3, "gainPermille": 4, "phaseDegrees": 0 }
+      ]
+    }
+  ]
+}

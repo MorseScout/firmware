@@ -1,0 +1,1106 @@
+{
+  "schema_version": 1,
+  "sources": {
+    "esp-idf-fatfs": {
+      "title": "FatFs R0.15 (ESP-IDF fatfs component), exFAT enabled",
+      "license": "FatFs licence (ChaN) and Apache-2.0 (Espressif)",
+      "homepage": "https://github.com/espressif/esp-idf/tree/v6.0.1/components/fatfs",
+      "origin": {
+        "type": "esp-idf",
+        "version": "6.0.1",
+        "commit": "8c19b156084a0753687347cca1f5355782893533",
+        "path": "components/fatfs"
+      }
+    },
+    "wolfssl": {
+      "title": "wolfSSL 5.9.2 (wolfCrypt subset for PKCS#12 import)",
+      "license": "GPL-3.0-or-later",
+      "homepage": "https://github.com/wolfSSL/wolfssl",
+      "origin": {
+        "type": "github",
+        "repository": "wolfSSL/wolfssl",
+        "ref": "v5.9.2-stable",
+        "commit": "ac01707f552c611fbd135cc723b2682b3e7f80f2"
+      }
+    },
+    "sanotts": {
+      "title": "SanoTTS runtime, misaki pronunciation tables and Heart voice, as adapted for Morse Scout",
+      "license": "MIT (runtime), Apache-2.0 (misaki data), GPL-3.0 (Heart voice)",
+      "homepage": "https://github.com/MorseScout/sanotts",
+      "upstream": "https://github.com/Ampixa/sanoTTS",
+      "origin": {
+        "type": "github",
+        "repository": "MorseScout/sanotts",
+        "commit": "c77953342a6ab1857cc669c70a8ddab7daab2596"
+      }
+    }
+  },
+  "files": [
+    {
+      "source": "esp-idf-fatfs",
+      "from": "CMakeLists.txt",
+      "to": "components/fatfs/CMakeLists.txt",
+      "sha256": "75df753233b1e31345ab85c0dbbc38500db56d9c2e8194644790be7289ff5b7a"
+    },
+    {
+      "source": "esp-idf-fatfs",
+      "from": "Kconfig",
+      "to": "components/fatfs/Kconfig",
+      "sha256": "408adf6a02591f62a4c96558bcad3a13916db6191665b2ecd5fe6d5120141bf9"
+    },
+    {
+      "source": "esp-idf-fatfs",
+      "from": "diskio/diskio.c",
+      "to": "components/fatfs/diskio/diskio.c",
+      "sha256": "0d057a5b919c93f5e8055691aa442fc272e09fb2ab24d866655394617cab9585"
+    },
+    {
+      "source": "esp-idf-fatfs",
+      "from": "diskio/diskio_impl.h",
+      "to": "components/fatfs/diskio/diskio_impl.h",
+      "sha256": "b14ddbcedfe06e0668f8040eaec993c5ea076d71dbd30aaf53cd8485c93036bf"
+    },
+    {
+      "source": "esp-idf-fatfs",
+      "from": "diskio/diskio_rawflash.c",
+      "to": "components/fatfs/diskio/diskio_rawflash.c",
+      "sha256": "c9503c6e8b6e83cba5adf491f3b9f5cc5255515a3df05fdf2961d583eb2f4624"
+    },
+    {
+      "source": "esp-idf-fatfs",
+      "from": "diskio/diskio_rawflash.h",
+      "to": "components/fatfs/diskio/diskio_rawflash.h",
+      "sha256": "5a8a44bf20e83a4e8db8a2d7cfe05d8ad847bad33523d7b9392b443e6b1dcf01"
+    },
+    {
+      "source": "esp-idf-fatfs",
+      "from": "diskio/diskio_sdmmc.c",
+      "to": "components/fatfs/diskio/diskio_sdmmc.c",
+      "sha256": "2dc94f4b4f88e6bbed99557250c079466ebe06b66b0a87ff5369ef09f92f4b8d"
+    },
+    {
+      "source": "esp-idf-fatfs",
+      "from": "diskio/diskio_sdmmc.h",
+      "to": "components/fatfs/diskio/diskio_sdmmc.h",
+      "sha256": "8eff8155bc1e32c63c9bd11f860a40eb432e0881dd1b54d33652ee21aa5ae6fc"
+    },
+    {
+      "source": "esp-idf-fatfs",
+      "from": "diskio/diskio_wl.c",
+      "to": "components/fatfs/diskio/diskio_wl.c",
+      "sha256": "84c0ab7552d592ec88528cdc2740b7bfeb1327c9438029686524cffb064f3b7d"
+    },
+    {
+      "source": "esp-idf-fatfs",
+      "from": "diskio/diskio_wl.h",
+      "to": "components/fatfs/diskio/diskio_wl.h",
+      "sha256": "1ccea0718ee9cfd0e045c11b03762b5376fb3b6502e2c97f69e4fda0ef409500"
+    },
+    {
+      "source": "esp-idf-fatfs",
+      "from": "diskio/private_include/diskio_private.h",
+      "to": "components/fatfs/diskio/private_include/diskio_private.h",
+      "sha256": "5cb8d977ef77542fe16f295d2a11a45e03901c154746c01e75ec15c974b479f0"
+    },
+    {
+      "source": "esp-idf-fatfs",
+      "from": "diskio/private_include/diskio_sdmmc_private.h",
+      "to": "components/fatfs/diskio/private_include/diskio_sdmmc_private.h",
+      "sha256": "06f9689ae44701a656e998f21ca0d4b4ec8b8eaa6f1050d7b7e29e88d8a4d006"
+    },
+    {
+      "source": "esp-idf-fatfs",
+      "from": "fatfsgen.py",
+      "to": "components/fatfs/fatfsgen.py",
+      "sha256": "48010b7a0d627f7b54ef4e5f40d37983f24947fee16fa32f6fccb7e50d883d44"
+    },
+    {
+      "source": "esp-idf-fatfs",
+      "from": "fatfsparse.py",
+      "to": "components/fatfs/fatfsparse.py",
+      "sha256": "172b01de483ed028fd7ce6c6ab617abc8e13349b1b65b1157c418cdfdef7f6e0"
+    },
+    {
+      "source": "esp-idf-fatfs",
+      "from": "port/freertos/ffsystem.c",
+      "to": "components/fatfs/port/freertos/ffsystem.c",
+      "sha256": "dab401d839d8080e3438a7779ec7e65dd7f9de005398a558778000a44991e019"
+    },
+    {
+      "source": "esp-idf-fatfs",
+      "from": "port/linux/ffsystem.c",
+      "to": "components/fatfs/port/linux/ffsystem.c",
+      "sha256": "4cde69e6e02c4664a1640c11d4cdf8efae2c3a1948653ebbf3aa1c35f0019a0b"
+    },
+    {
+      "source": "esp-idf-fatfs",
+      "from": "project_include.cmake",
+      "to": "components/fatfs/project_include.cmake",
+      "sha256": "f437952f7d7e5fb6a19c09548037bcc670b9b6838b24f47066d209dd037ac0df"
+    },
+    {
+      "source": "esp-idf-fatfs",
+      "from": "sbom.yml",
+      "to": "components/fatfs/sbom.yml",
+      "sha256": "c57080318ba8d12fc81af66c629d4c8a13f3341abb97c75a67911618b8d8db4a"
+    },
+    {
+      "source": "esp-idf-fatfs",
+      "from": "src/00history.txt",
+      "to": "components/fatfs/src/00history.txt",
+      "sha256": "abfe51fe276cc1f5df984646d7248c3e1e4357bc0e76c9d998df8494122f3724"
+    },
+    {
+      "source": "esp-idf-fatfs",
+      "from": "src/00readme.txt",
+      "to": "components/fatfs/src/00readme.txt",
+      "sha256": "2dbbb8c647699ee10b27f30e9ef46b6ee821c231db97b5298a6cc8d1cc5c829c"
+    },
+    {
+      "source": "esp-idf-fatfs",
+      "from": "src/diskio.c",
+      "to": "components/fatfs/src/diskio.c",
+      "sha256": "5b4273e37d96de7618a6d970b91f736f04722030fb5e31c375e6fc3db974ea4a"
+    },
+    {
+      "source": "esp-idf-fatfs",
+      "from": "src/diskio.h",
+      "to": "components/fatfs/src/diskio.h",
+      "sha256": "60beaaca712a9d5126f41362fa68ce7f30e26e115b310a20d79e5639b6fcc3b5"
+    },
+    {
+      "source": "esp-idf-fatfs",
+      "from": "src/ff.c",
+      "to": "components/fatfs/src/ff.c",
+      "sha256": "f4958e1b5671ab07c141dcb03dadcb55ee21842e5e5d0dfe99c289ab123c3d49"
+    },
+    {
+      "source": "esp-idf-fatfs",
+      "from": "src/ff.h",
+      "to": "components/fatfs/src/ff.h",
+      "sha256": "7bae240d9934c35599b1e49431b6bec65a7269d09284aca40191c8c5fd3be475"
+    },
+    {
+      "source": "esp-idf-fatfs",
+      "from": "src/ffconf.h",
+      "to": "components/fatfs/src/ffconf.h",
+      "sha256": "f1dacb96af08d6d542c42ea0d8202ab5fef71a199e7750955d3c5d8bfcdb080a",
+      "edit": {
+        "find": "#define FF_FS_EXFAT\t\t0",
+        "replace": "#define FF_FS_EXFAT\t\t1"
+      }
+    },
+    {
+      "source": "esp-idf-fatfs",
+      "from": "src/ffsystem.c",
+      "to": "components/fatfs/src/ffsystem.c",
+      "sha256": "68e6d533645c81e053ffc9fa6c293a0aa3162d6439151404866931c64f423dd3"
+    },
+    {
+      "source": "esp-idf-fatfs",
+      "from": "src/ffunicode.c",
+      "to": "components/fatfs/src/ffunicode.c",
+      "sha256": "f2e03e97fccd9d7b0614b48ee02b7e49fb21c5196d3ff77ba5d8e4558a064d5d"
+    },
+    {
+      "source": "esp-idf-fatfs",
+      "from": "vfs/esp_vfs_fat.h",
+      "to": "components/fatfs/vfs/esp_vfs_fat.h",
+      "sha256": "a01cb0ea4e7cfe243df1e4db50a757c5e0f67f8d8d967f8a3a59d6af8e5f2012"
+    },
+    {
+      "source": "esp-idf-fatfs",
+      "from": "vfs/vfs_fat.c",
+      "to": "components/fatfs/vfs/vfs_fat.c",
+      "sha256": "6541eb89a8897289cc403f89cfd88929921c7dcbc580b32017750136af572ac9"
+    },
+    {
+      "source": "esp-idf-fatfs",
+      "from": "vfs/vfs_fat_internal.h",
+      "to": "components/fatfs/vfs/vfs_fat_internal.h",
+      "sha256": "8f9d13c392669d06145a2c2fe23cf1f4fabcbb025ca15c75bcae7f56ee578a03"
+    },
+    {
+      "source": "esp-idf-fatfs",
+      "from": "vfs/vfs_fat_sdmmc.c",
+      "to": "components/fatfs/vfs/vfs_fat_sdmmc.c",
+      "sha256": "33ba8730df6309d18534063556f3b3f469f6190c9d4e184ab99a13382ae26d8c"
+    },
+    {
+      "source": "esp-idf-fatfs",
+      "from": "vfs/vfs_fat_spiflash.c",
+      "to": "components/fatfs/vfs/vfs_fat_spiflash.c",
+      "sha256": "4432137072286510880945aea34ddb5674fc08fb7ab7084b6b9a5ab70ca93918"
+    },
+    {
+      "source": "esp-idf-fatfs",
+      "from": "wl_fatfsgen.py",
+      "to": "components/fatfs/wl_fatfsgen.py",
+      "sha256": "8fecdcbf2e1e8bcddb3216cf1b6823ffe8d77cdce99af7c9f6e1f027d62d5fdb"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfcrypt/src/aes.c",
+      "to": "components/wolfssl/wolfcrypt/src/aes.c",
+      "sha256": "1e42e51d186a87f722b33267550ec591d5f708f1fe4b2622cb4fd67d65cc7411"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfcrypt/src/asn.c",
+      "to": "components/wolfssl/wolfcrypt/src/asn.c",
+      "sha256": "9cadf7ae1cc6f456bb71c111bda929e13af2ad5be01c5700892fa607a3ea8bae"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfcrypt/src/coding.c",
+      "to": "components/wolfssl/wolfcrypt/src/coding.c",
+      "sha256": "f158ff29ab907c0fafbd6c64ce8a6fbdf33afb3a7ea2e2323a39790c2b41f5c4"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfcrypt/src/des3.c",
+      "to": "components/wolfssl/wolfcrypt/src/des3.c",
+      "sha256": "a28a9fb2c339ffccc86de5964b7a30989a6b3cc096fced07d02a654c96db88f0"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfcrypt/src/ecc.c",
+      "to": "components/wolfssl/wolfcrypt/src/ecc.c",
+      "sha256": "3aa5f3b108bd832bdafbfdad97fdce19c146cf72febb85f075916e1846aace3b"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfcrypt/src/error.c",
+      "to": "components/wolfssl/wolfcrypt/src/error.c",
+      "sha256": "2df6985b48dae42d2c7da8d91dbbd6e9c434accd00b2dd6b673e4c3887e124ee"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfcrypt/src/hash.c",
+      "to": "components/wolfssl/wolfcrypt/src/hash.c",
+      "sha256": "bfcf8f0175344dcd18ddd99fa803b5c83e259ada6a6fb79530285d708d5395cb"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfcrypt/src/hmac.c",
+      "to": "components/wolfssl/wolfcrypt/src/hmac.c",
+      "sha256": "8a8efe167066889c33e34c3c868cf8213bf7f362aa51c1678837d112f512e15d"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfcrypt/src/logging.c",
+      "to": "components/wolfssl/wolfcrypt/src/logging.c",
+      "sha256": "908342b6c8f6cce4f234d7f8a88e4ea2836bfa36be05c6e87b0f400e90a0398d"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfcrypt/src/md5.c",
+      "to": "components/wolfssl/wolfcrypt/src/md5.c",
+      "sha256": "2f5fe10ca45683d3fa139eb2600f52889dbb42226a74d5dab664e1dec968acf8"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfcrypt/src/memory.c",
+      "to": "components/wolfssl/wolfcrypt/src/memory.c",
+      "sha256": "1a2271e7daa6d19c738e0463123f5ebd2c220e4ca803776abc4f90d5b2e8902e"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfcrypt/src/misc.c",
+      "to": "components/wolfssl/wolfcrypt/src/misc.c",
+      "sha256": "46c12262e802ceda026bf291a05eab26fb83437415f1a10f41483ca18784edd4"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfcrypt/src/pkcs12.c",
+      "to": "components/wolfssl/wolfcrypt/src/pkcs12.c",
+      "sha256": "ef9939374695b14e3fd0e4701352bb79478f1d8ffd5f2db32b0ac4503d64f949"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfcrypt/src/pwdbased.c",
+      "to": "components/wolfssl/wolfcrypt/src/pwdbased.c",
+      "sha256": "2d8769e8e9d3133310ce2edce37fade4cd613bc17a6941a0f8e32fb3c6a1402f"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfcrypt/src/random.c",
+      "to": "components/wolfssl/wolfcrypt/src/random.c",
+      "sha256": "d47001967133c193724ae90d4c3ad4ba306182ab0d167c15afe9d593883aefbc"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfcrypt/src/rsa.c",
+      "to": "components/wolfssl/wolfcrypt/src/rsa.c",
+      "sha256": "a766cb27b0ad3a9512371c473882faeb19ee3de85f655a6b1365e3d677ddc617"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfcrypt/src/sha.c",
+      "to": "components/wolfssl/wolfcrypt/src/sha.c",
+      "sha256": "4ac641ecfed2325490d50a95686ba43b2bcd9eeb3ede0b13020470e8e5dc4aff"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfcrypt/src/sha256.c",
+      "to": "components/wolfssl/wolfcrypt/src/sha256.c",
+      "sha256": "248fe36b2052238b82e6c62e6b7f5f27ee5abf34f953494e28c3f0698f56647e"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfcrypt/src/sha512.c",
+      "to": "components/wolfssl/wolfcrypt/src/sha512.c",
+      "sha256": "c0b1058d1322a7540f8429b5e0133cf457282948e9357973767f0e0a8a74e1a8"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfcrypt/src/sp_int.c",
+      "to": "components/wolfssl/wolfcrypt/src/sp_int.c",
+      "sha256": "3be85c58cf9077ee00ac412ea2f5b71cbf4078328c021bb19e750a59dedf84b4"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfcrypt/src/wc_encrypt.c",
+      "to": "components/wolfssl/wolfcrypt/src/wc_encrypt.c",
+      "sha256": "4f6810c04fad810abd66ea89999ef8fd21bdfe2e267412156b2eba130a558603"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfcrypt/src/wc_port.c",
+      "to": "components/wolfssl/wolfcrypt/src/wc_port.c",
+      "sha256": "37c6b750246557e7578f5b391347b8071931557cbc97babc7b6ce2997c181322"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfcrypt/src/wolfmath.c",
+      "to": "components/wolfssl/wolfcrypt/src/wolfmath.c",
+      "sha256": "78f80990235dacd3d6564527afd468d34174498259321de1315ad9481910267c"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/callbacks.h",
+      "to": "components/wolfssl/wolfssl/callbacks.h",
+      "sha256": "7c95303452ce3009c27a6a3af29e9549007027b9bf00bddb97d48b2cde527a98"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/certs_test.h",
+      "to": "components/wolfssl/wolfssl/certs_test.h",
+      "sha256": "d2ff2d4d07a900657427bfa8c2d1899e9f45d8b01d34fde204f70517f742e106"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/certs_test_sm.h",
+      "to": "components/wolfssl/wolfssl/certs_test_sm.h",
+      "sha256": "d73d6def3781f48e06cf172212d3064ec14096531a67fc5cf3fcd50d1607d3e2"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/crl.h",
+      "to": "components/wolfssl/wolfssl/crl.h",
+      "sha256": "edb1bc2732bfcf4bfd0d22157da30d7a6f8cee04608298a91c27effb7b05cff0"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/error-ssl.h",
+      "to": "components/wolfssl/wolfssl/error-ssl.h",
+      "sha256": "c49fbeb4bdcffd9d9993a8b00633801a5cfebb84fbfa1c839315c970ee8c0683"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/internal.h",
+      "to": "components/wolfssl/wolfssl/internal.h",
+      "sha256": "a1970dbe83ef0868cc89c1673f42172109aced39473d94cd4fc8057130f2e002"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/ocsp.h",
+      "to": "components/wolfssl/wolfssl/ocsp.h",
+      "sha256": "a70b888c062c929ae0a7deefba2e132b05c192da6fa322d66395ed4b79b5677d"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/quic.h",
+      "to": "components/wolfssl/wolfssl/quic.h",
+      "sha256": "c16d4e3cc45c6fb122c2dc00af8f7dba896e1d90203577e728aa305fd63b8eac"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/sniffer.h",
+      "to": "components/wolfssl/wolfssl/sniffer.h",
+      "sha256": "07227e3ee4d751f9dd992b56409d8bcc3b1a6652f948c053601543e2ad8cec09"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/sniffer_error.h",
+      "to": "components/wolfssl/wolfssl/sniffer_error.h",
+      "sha256": "913fccbab6df6ff4a7ab7744ae66e48c9774946939d77b1c7ab92655a8ed0df1"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/ssl.h",
+      "to": "components/wolfssl/wolfssl/ssl.h",
+      "sha256": "17d6fde18745344be923cd4bb937fa6d46b10ea5caa2f660863363f5d780abb5"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/test.h",
+      "to": "components/wolfssl/wolfssl/test.h",
+      "sha256": "8c9163defdb9a793dcc2a549e8e95c29e1c4446f2751d06ff922a0b717c3daee"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/version.h",
+      "to": "components/wolfssl/wolfssl/version.h",
+      "sha256": "105f83404f3c55148f52945baff8dbc34873cfe8f337d52388dbddf0df166c40"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/aes.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/aes.h",
+      "sha256": "e151d5d34eee7cf6a8f84b94522b0728a05519aac93bfeab195a707a943c9b62"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/arc4.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/arc4.h",
+      "sha256": "f09ba1d9ef5cf6a79e52d1ba48175efa2ed1cb6a414673e5c85853e4d7628fcd"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/ascon.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/ascon.h",
+      "sha256": "82986ef18aaf0e760a68748f8a196213ff05fc573d3fa19534e3190812f6a0b8"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/asn.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/asn.h",
+      "sha256": "255a441884a271486dabae9f5f58a4f8dcc7b4f028935c429310e2286db996b8"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/asn_public.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/asn_public.h",
+      "sha256": "421b2a14a9086a1a4ec9861a1b362e87677efc8489fa98adeae19ade90f032a4"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/async.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/async.h",
+      "sha256": "2e6910ea7c489debc3c4c99080565b7f01d245ae77fdb9578a6396ba95959743"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/blake2-impl.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/blake2-impl.h",
+      "sha256": "dd8281fc790ca4bb9942dd6b5eac3eb26cb14609d193241ade29950d69b5b75d"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/blake2-int.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/blake2-int.h",
+      "sha256": "02168fd791f6a5510b161706556090398b641fb3856a87105a4ad936a9ab8acc"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/blake2.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/blake2.h",
+      "sha256": "20b73b57ae977a8069c0ed51318e89c7c4cceaf996152bb4ba522a7e656f45eb"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/camellia.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/camellia.h",
+      "sha256": "62c1a159715990d7dbeb2857c4d8c19719292ecb8f6f4f0ac90923243f017093"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/chacha.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/chacha.h",
+      "sha256": "0b37a234c07c3b6621440aa1b47e2f85a109f91d1f59e56953cf8499ccdcb408"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/chacha20_poly1305.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/chacha20_poly1305.h",
+      "sha256": "cf384fc4b2c5286d1b22ee671fc34a507361c3312d0bbd89052ed3a509fa91e2"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/cmac.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/cmac.h",
+      "sha256": "c045017bc81c65538c0a11c6453f9fe5a26424fa0e1e64cd206817fda713fc52"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/coding.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/coding.h",
+      "sha256": "2f97f22fb9cb716690eb65b247ffd46f92f7fc0eca8c44bdf7dfc7e6103899f0"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/compress.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/compress.h",
+      "sha256": "cd51ab0574f545803c828752742c50acb58dd442ff7f8c03517cdca867c82f37"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/cpuid.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/cpuid.h",
+      "sha256": "25baaa39b6e5a9f58ec559d8c5de9453ed624bf5b4cb57c088e9c453841f5d58"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/cryptocb.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/cryptocb.h",
+      "sha256": "96c6e0ebff837f870286a7e06eee77f97c9643e236b0f81ab10b5d0dcd5f84f5"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/curve25519.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/curve25519.h",
+      "sha256": "276e984866fb922a8b6faa14d5c5235ba631609a57c1834d640895a2c075ecce"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/curve448.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/curve448.h",
+      "sha256": "5ca6c8a936df8792538f18fa880d95fa47984ec4bc97195db51aee02f8c869de"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/des3.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/des3.h",
+      "sha256": "a9217ac6c0c796f5873b60218b4c7d894dd1452e6c08894b70a5e15da348fb03"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/dh.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/dh.h",
+      "sha256": "6fd6c4627c1bdafeb07aee684af0c8d1862193c7899a72d8f57f0e648c728b30"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/dilithium.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/dilithium.h",
+      "sha256": "1f6542bb98254b5728ac0a58bd603bffe2f01142db792d43c81393b23ab373d8"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/dsa.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/dsa.h",
+      "sha256": "6f0ec4ecc4f8eb2ab937c34b50795a58ed60dc9075196f2fc4e46349696b8c34"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/ecc.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/ecc.h",
+      "sha256": "c32671e14b098713aec7bf203ef529841d068f6dd8bfef186ed85b3f51cef1b5"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/eccsi.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/eccsi.h",
+      "sha256": "2290832f51f79157c4e69e5aa7042e0a00fbd2dc5458f90a9e48f5200de1fd61"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/ed25519.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/ed25519.h",
+      "sha256": "f82939da29cae34ebb95664e404e553c0ed43f7d5a6c98967bc3bf16d8e06592"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/ed448.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/ed448.h",
+      "sha256": "b2a0f4bebda04c011b047bce6e9fe1da9b4f3b897d0244d3de892cb27a8143c3"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/error-crypt.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/error-crypt.h",
+      "sha256": "3e22ed8212ff63747298cf6c7236405cf64a760d952a91d38c9d991b6005ecc5"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/falcon.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/falcon.h",
+      "sha256": "d66dda8e764cb97bbd46e9481f8f08edc0b9d9e129ddd040494f44aecc7394da"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/fe_448.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/fe_448.h",
+      "sha256": "7dacd338275a4f04ca22cbac52cef1f19860f408c24d6dcdd21f68c6b87ce44e"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/fe_operations.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/fe_operations.h",
+      "sha256": "8ebf3d49af587046ddad86c3e6c4d89c30e8cc6c538ec47277c493d668eab48b"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/fips_test.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/fips_test.h",
+      "sha256": "0dfe3c224fbe76adf776dc6e1c012851334b52b9f38d9cd2655f066f4868a1e1"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/ge_448.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/ge_448.h",
+      "sha256": "efd5bae1725dede30aa9a9573bcab9e77655991883dae10604180c7af10abcdb"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/ge_operations.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/ge_operations.h",
+      "sha256": "28b9a9b8837312cc9edc794e26e02b1050a5d1f756ceae45396da75e726def08"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/hash.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/hash.h",
+      "sha256": "a48d997cef30d331cb72b075de3b3f4079a0345a046624cfaa6c2485c26abe6f"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/hmac.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/hmac.h",
+      "sha256": "2fd3f971f13128eb54d6df533f2ba231c9997eb488dbc9a05d290af68ed9d717"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/hpke.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/hpke.h",
+      "sha256": "a5cf44edb76261f3c2d7eca4cb493383753d8d283ea8fec36f2ac27ea967fdaa"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/integer.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/integer.h",
+      "sha256": "bfb1751d5c0eb31c4cbe248ce0e0a7d15fe79c9dd7b2e59e9a7f90fb2d1a7d12"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/kdf.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/kdf.h",
+      "sha256": "53b974ee8f3841673152f29737991c4f3788f98a91c6aa91dff31aa0ccd436fb"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/libwolfssl_sources.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/libwolfssl_sources.h",
+      "sha256": "5cda81101ce8f3afa52d7c08d824d4b75de290eabe8c347512cccaace2d75070"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/libwolfssl_sources_asm.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/libwolfssl_sources_asm.h",
+      "sha256": "9520fd6c8b51c7300b1ed2c8509d54b5bc2a2c45861e3b2ad6a1072a64f1b0f9"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/logging.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/logging.h",
+      "sha256": "da31990b0a01ebb295fe983ab4a9544de48407cbc2e233fbe9ac2434f36032a9"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/md2.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/md2.h",
+      "sha256": "fae28de1fe696a6295a8ad6ea9549179cc73832cc42522499ea27f41f39f43b5"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/md4.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/md4.h",
+      "sha256": "e0a16aa0649f747570c9fed1c38e53442db47c47f52f4f8ba574f81b95e68927"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/md5.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/md5.h",
+      "sha256": "7bb42e5589f75fb9a3e68d84f80cc2c2ddd49f86bd33d5a07369aa6315ad927e"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/mem_track.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/mem_track.h",
+      "sha256": "245ef079802acddd93b01e845a3042ee958d02556f961bf7900fbcdd37645430"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/memory.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/memory.h",
+      "sha256": "094adea7bb6101ff6cea3f45d70f2790098a1d4db8969f2d31802278754b2700"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/misc.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/misc.h",
+      "sha256": "681bdef35cc9491142baf48f4d524f27609bcccc135aa5f7b85124218ea97050"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/mpi_class.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/mpi_class.h",
+      "sha256": "45971ea78ca4dba9f4d964d8a8f7498c9bf60986a3b890ca64a60efb58870b5e"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/mpi_superclass.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/mpi_superclass.h",
+      "sha256": "2d6e27373d7639a74729cf7ce3e6de5b4a7a36bac220b40a6f019eaa52b2ebaa"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/oid_sum.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/oid_sum.h",
+      "sha256": "90e64a9a1c49f23f4ede2eb4c9e4dcacc1e0f0f5db9f8762caf292004736c719"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/pkcs11.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/pkcs11.h",
+      "sha256": "0837396227f1824862769e5e7f70ff7bcec23b2b32152916a52f781ee478d8ef"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/pkcs12.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/pkcs12.h",
+      "sha256": "728d0e398d320cdca70e275297139d1670eb026bcca771449372ec4ff36d4bc5"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/pkcs7.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/pkcs7.h",
+      "sha256": "76d2d6c4de770d201c10e4024aff502998b714b27ad2ca1eb7201900024132cc"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/poly1305.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/poly1305.h",
+      "sha256": "617baa6ade340896acbb228e26b3bc5ec12d5b10e44752ec4873da92216602d7"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/puf.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/puf.h",
+      "sha256": "73460365fa17bdf6207fa407b4012a2305075c563dc6de0b0a4f76d309ea5a78"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/pwdbased.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/pwdbased.h",
+      "sha256": "d319f2a828c9a7004f5ced7023ef51342a232ea93bc72cddfd8177e04328e953"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/random.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/random.h",
+      "sha256": "4fccd00f00b70f2d0dc9bfc9d71a9093e82985313caaf19f3704b19592106b4e"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/rc2.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/rc2.h",
+      "sha256": "6bb57104829ab18014a8bd8328e1541fc735ca8e588729ed7527666226b880db"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/ripemd.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/ripemd.h",
+      "sha256": "37ff4c1e58d657b2f8ca8ca7539290d9060fee4c5bd2bab1bc16132379dc65c1"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/rng_bank.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/rng_bank.h",
+      "sha256": "9ac15550d15f17047547fb4206a0422852966173705c6dce372d145f8cd0b60a"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/rsa.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/rsa.h",
+      "sha256": "a53c02164de09c67253d1f778b6cd800e6d88362c065eb73d203496c3022f275"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/sakke.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/sakke.h",
+      "sha256": "0d4d2280b3d6d74c5061629b5f1e6a970e898908ab80b32b080aa1608b3f2443"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/selftest.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/selftest.h",
+      "sha256": "a1cd59dea088d1d555ff85206d58d03aca8d248b3a6ab9c3291a01d97853596a"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/settings.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/settings.h",
+      "sha256": "9a849574c73082432947439ecf041f22630cb4db5ac55e8b4734ae6238a5844c"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/sha.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/sha.h",
+      "sha256": "bdbf9068dad822605a0749b4bfe9ba8c7f7eeebbe6d050cefccc5e297cf1878e"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/sha256.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/sha256.h",
+      "sha256": "67ed710cd9225db8ac3f7c82c8a6f23db4b006371469cc99229a9d43c74e2386"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/sha3.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/sha3.h",
+      "sha256": "62aa65eb9c9bfaa6f05dee04cff6788ef6055256a1f2a7e71e5b54636b5a1a5b"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/sha512.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/sha512.h",
+      "sha256": "8cc9ceaf5e5c26e93188c3f0c5c9d512ce664ae9f8a3d6486047818206dbff3e"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/signature.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/signature.h",
+      "sha256": "7e017f023ca6e9fbb6bb9dd726f5ab213366e60bd043e38bbdf2b8b6160e9829"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/siphash.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/siphash.h",
+      "sha256": "756572a8be2f23479bdb7fb7f0c6220af6338b2dcba3ac7dde0e35addbfdd013"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/sm2.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/sm2.h",
+      "sha256": "9a9f3533aea8286c4c30cb5c82551771990af3cf353e2ccb8ab1f09f661f9429"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/sm3.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/sm3.h",
+      "sha256": "d81183e0635b0ae78972c129046a6a3c6b0e1a49310008c4387f5946ab0c694d"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/sm4.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/sm4.h",
+      "sha256": "25d0dcca670224a1e17e39b8bca90d2822f1fc985409db6afb150fb1c9f1b9c4"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/sp.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/sp.h",
+      "sha256": "1796f2c74c2c20b702923e259815660ad82356530d591c41da18be0e770e160b"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/sp_int.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/sp_int.h",
+      "sha256": "6b55b1fec4bcf55b9521a229b3628a80c7a65ab92fc8187cd6a87378f58ea903"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/srp.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/srp.h",
+      "sha256": "14032f0daaf600a08eb4e4e02c32de2d4293c8f1aa6764636603f10fda45c5c1"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/tfm.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/tfm.h",
+      "sha256": "ad9620a4a60688da9dc6b4b97539b540e832609f808496e466a1454bc9af2fa0"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/types.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/types.h",
+      "sha256": "7e4fec31c5c516831b9c4dd1fc06a5597a6d1f21bef10c3704734a03f6e6e410"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/visibility.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/visibility.h",
+      "sha256": "0697c9f708c799933d5dc8a3b364174568a193ca16c66245da895beda49778d9"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/wc_encrypt.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/wc_encrypt.h",
+      "sha256": "a5e09e9d1525bfcf52611f6d3c7016380f6c6d4ba8101a3851833ac0fe3e3fb4"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/wc_lms.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/wc_lms.h",
+      "sha256": "9b33160a25551209dac46da8b10fab960e1b12025244e214bdcda0b9de2f5fea"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/wc_mldsa.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/wc_mldsa.h",
+      "sha256": "42bde8285aafa78877c3bf03a0c7a11575d1d1e2988631cae2bd23b02332885b"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/wc_mlkem.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/wc_mlkem.h",
+      "sha256": "cebef9d50efa1744d2ff86857db364f5623502ce33272aa17f574d3772bdc60d"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/wc_pkcs11.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/wc_pkcs11.h",
+      "sha256": "1d5d961746c64bd1db5c8770e1672f8d270d96dbfa7519e5ffb152040862040b"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/wc_port.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/wc_port.h",
+      "sha256": "cfd18ceda188a897a93aacd8b2c9bf0b897f590a19d1018c99fac15f4a4d1a74"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/wc_she.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/wc_she.h",
+      "sha256": "dfc76235dc797b148561552a46067a529b7acb8854b200078870bff439481075"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/wc_slhdsa.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/wc_slhdsa.h",
+      "sha256": "7e1e66514ca30095863231b047b75d6adf63f332a7b3b57723e2030fb8ed1c31"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/wc_xmss.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/wc_xmss.h",
+      "sha256": "ebdb9913da83d8bd9ba2e66d661f8a18f1a855e174d123e088ef8d30c4ed7848"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/wolfentropy.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/wolfentropy.h",
+      "sha256": "43cd4ee2410189703a00106724ad3235c39ffe0265aead18d20da96803ddbd80"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/wolfevent.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/wolfevent.h",
+      "sha256": "ec2baa369b770cebbd02c5014a8a83751ddb1385181d6de3e4cb3bb508f8c08b"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfcrypt/wolfmath.h",
+      "to": "components/wolfssl/wolfssl/wolfcrypt/wolfmath.h",
+      "sha256": "35c1229dfb5f0b63336cfaa2330927499d94962dc5b0062f2d7d550d2d8b0827"
+    },
+    {
+      "source": "wolfssl",
+      "from": "wolfssl/wolfio.h",
+      "to": "components/wolfssl/wolfssl/wolfio.h",
+      "sha256": "252e4f7d81183414f2f4f6da65c3ae298738d46ca4087760b9ec55794aba8c75"
+    },
+    {
+      "source": "sanotts",
+      "from": "morsescout/esp-idf/LICENSE.misaki.txt",
+      "to": "components/sanotts_engine/LICENSE.misaki.txt",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "source": "sanotts",
+      "from": "morsescout/esp-idf/THIRD_PARTY_NOTICES.md",
+      "to": "components/sanotts_engine/THIRD_PARTY_NOTICES.md",
+      "sha256": "1dacff6e1a08e30e59bebcf631f8be3ed1962d6a03d34bf3b140b4658046cb18"
+    },
+    {
+      "source": "sanotts",
+      "from": "morsescout/esp-idf/nano_lex_g2p.c",
+      "to": "components/sanotts_engine/nano_lex_g2p.c",
+      "sha256": "56fe859ef30cbfbd339f060e4107b2b0fd345cd89223f27c17425526b3639ed7"
+    },
+    {
+      "source": "sanotts",
+      "from": "morsescout/esp-idf/nano_lex_g2p.h",
+      "to": "components/sanotts_engine/nano_lex_g2p.h",
+      "sha256": "b23a34197dfa1a841fd76a32df21717b87b01cf4181da37b2770e8e0c2433fd9"
+    },
+    {
+      "source": "sanotts",
+      "from": "morsescout/esp-idf/nano_lex_tables.c",
+      "to": "components/sanotts_engine/nano_lex_tables.c",
+      "sha256": "333d1ddc97b7b75fdf1666af5c6d7e887b62cd81b67dba99eafb849f1d967b12"
+    },
+    {
+      "source": "sanotts",
+      "from": "morsescout/esp-idf/nano_lex_tables.h",
+      "to": "components/sanotts_engine/nano_lex_tables.h",
+      "sha256": "695c35ce15c58efeda699cb6a87ec09cf5e59c243ed547d4bde99da3f9a9c3e6"
+    },
+    {
+      "source": "sanotts",
+      "from": "morsescout/esp-idf/nano_q8_meta.h",
+      "to": "components/sanotts_engine/nano_q8_meta.h",
+      "sha256": "69054ee357473dd56440a924f08f2d33e86b4dd1331eae635ef7f31b00e71141"
+    },
+    {
+      "source": "sanotts",
+      "from": "morsescout/esp-idf/snt_kernels_ref.c",
+      "to": "components/sanotts_engine/snt_kernels_ref.c",
+      "sha256": "2c310b765e245c67fe7fedb82b62eb5c19e709f7e7f6c489c073eff3e829ca33"
+    },
+    {
+      "source": "sanotts",
+      "from": "morsescout/esp-idf/snt_nano.c",
+      "to": "components/sanotts_engine/snt_nano.c",
+      "sha256": "faab46b75a176a385eb9c881357ca5ff9faa7a893fe080b52f55a754b07d0aa3"
+    },
+    {
+      "source": "sanotts",
+      "from": "morsescout/esp-idf/snt_nano.h",
+      "to": "components/sanotts_engine/snt_nano.h",
+      "sha256": "5d00a2372fdfb242183a3a395db59adf98d4313ac17313bc76a72301f7274f12"
+    },
+    {
+      "source": "sanotts",
+      "from": "morsescout/esp-idf/snt_port.h",
+      "to": "components/sanotts_engine/snt_port.h",
+      "sha256": "3ccbcdb5c481ad92d39013c78d485ecaaf0c8289d7ece7f4efff3081f539017b"
+    },
+    {
+      "source": "sanotts",
+      "from": "morsescout/esp-idf/snt_port_esphome.c",
+      "to": "components/sanotts_engine/snt_port_esphome.c",
+      "sha256": "ae05db47932965dfffb71035efe6be18f0922a3945f31669ae70f820ac22ae15"
+    },
+    {
+      "source": "sanotts",
+      "from": "morsescout/esp-idf/LICENSE.MIT",
+      "to": "components/sanotts_engine/LICENSE.MIT",
+      "sha256": "2f544ceb6a679cf706652c9df3bf8a6753197ee36456ba61665d97fbed43210e"
+    },
+    {
+      "source": "sanotts",
+      "from": "morsescout/heart-q8/front_q8.bin",
+      "to": "sources/SanoTTS/heart-q8/front_q8.bin",
+      "sha256": "7ff7c9761f514e04dc8f00238a707686fb1294842da8ad5108c9fb750e5cd97c"
+    },
+    {
+      "source": "sanotts",
+      "from": "morsescout/heart-q8/model_q8.bin",
+      "to": "sources/SanoTTS/heart-q8/model_q8.bin",
+      "sha256": "38ef53bdc8d86347b711ac49eaf55bb6c507626c5795ad6e17b5c8834dfec318"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "$schema": "../config/device_config.schema.json",
+  "schemaVersion": 1,
+  "board": { "id": "waveshare-esp32-p4-wifi6-touch-lcd-7b", "ioRevision": "custom-io-v1" },
+  "hardware": {
+    "keyInputs": [
+      { "id": "input1", "tipGpio": 29, "ringGpio": 30, "activeLow": true, "pullMode": "internal-up" },
+      { "id": "input2", "tipGpio": 5, "ringGpio": 28, "activeLow": true, "pullMode": "internal-up" },
+      { "id": "input3", "tipGpio": 3, "ringGpio": 4, "activeLow": true, "pullMode": "internal-up" }
+    ],
+    "encoder": { "aGpio": 48, "bGpio": 49, "buttonGpio": 50, "activeLow": true, "pullMode": "internal-up" },
+    "volumePotentiometer": { "gpio": 51, "adcUnit": 2, "adcChannel": 2, "attenuationDb": 12, "invert": true },
+    "sleepWakeButton": { "gpio": 2, "activeLow": true, "pullMode": "none" },
+    "accessoryInputs": []
+  },
+  "inputTuning": {
+    "morse": { "fallbackPollMs": 1, "contactDebounceMs": 3, "neutralArmMs": 20 },
+    "encoder": { "pollMs": 2, "stepsPerDetent": 4, "reverseDirection": false, "buttonDebounceMs": 25, "longPressMs": 750 },
+    "volumePotentiometer": { "samplesPerReading": 8, "pollMs": 250, "deadbandPercent": 2, "endpointDeadbandPercent": 4, "minimumMillivolts": 0, "maximumMillivolts": 3300 },
+    "sleepWakeButton": { "pollMs": 10, "debounceMs": 40 }
+  },
+  "operational": {
+    "battery": { "pollMs": 2000, "lowThresholdMv": 3300, "lowClearHysteresisMv": 50 },
+    "heapProtection": { "pollMs": 20000, "warningThresholdKb": 32, "criticalThresholdKb": 8, "criticalSamplesRequired": 1 },
+    "wifiSignal": { "pollMs": 10000, "strongThresholdDbm": -64, "mediumThresholdDbm": -79 },
+    "communications": { "canBitrate": 500000, "rs485Baud": 115200 },
+    "timeSync": { "server": "pool.ntp.org" }
+  },
+  "tts": {
+    "noiseScale": 1.00,
+    "durationScale": 1.08,
+    "sibilantBeta": 0.90,
+    "wordBoundaryScale": 1.15,
+    "punctuationScale": 1.30,
+    "processing": {
+      "enabled": true,
+      "highpassHz": 80,
+      "lowpassHz": 10200,
+      "limiterCeilingDbfs": -2.0,
+      "bands": [
+        { "frequencyHz": 220, "gainDb": -2.0, "q": 1.2 },
+        { "frequencyHz": 880, "gainDb": -2.0, "q": 3.0 },
+        { "frequencyHz": 2600, "gainDb": 1.5, "q": 1.0 },
+        { "frequencyHz": 3780, "gainDb": -1.0, "q": 5.0 },
+        { "frequencyHz": 6750, "gainDb": -1.0, "q": 5.0 },
+        { "frequencyHz": 8800, "gainDb": -3.0, "q": 1.2 }
+      ],
+      "deesser": {
+        "enabled": true, "lowFrequencyHz": 5000, "highFrequencyHz": 10000,
+        "thresholdDbfs": -37.0, "reductionDb": 5.0,
+        "attackMs": 1.0, "releaseMs": 70.0
+      },
+      "roomReverb": {
+        "enabled": true, "preDelayMs": 6.0, "rt60Seconds": 0.18,
+        "highpassHz": 250, "lowpassHz": 4200, "wetMix": 0.05,
+        "earlyReflections": [
+          { "delayMs": 7.0, "gainDb": -10.0, "polarity": 1 },
+          { "delayMs": 11.0, "gainDb": -13.0, "polarity": -1 },
+          { "delayMs": 17.0, "gainDb": -16.0, "polarity": 1 },
+          { "delayMs": 23.0, "gainDb": -19.0, "polarity": -1 },
+          { "delayMs": 31.0, "gainDb": -23.0, "polarity": 1 }
+        ]
+      }
+    }
+  },
+  "diagnostics": {
+    "enabled": false,
+    "passiveReporting": { "enabled": false, "reportIntervalMs": 5000, "inputs": true, "encoder": true, "potentiometer": true, "audio": false, "health": true, "network": false },
+    "inputTimingTrace": { "enabled": false, "durationMs": 30000, "bufferEvents": 256, "captureRawEdges": true, "captureFilteredEdges": true, "captureRejectedPulses": true, "captureInputOwnership": true, "printEveryEvent": false },
+    "encoderTrace": { "enabled": false, "captureRawPhases": true, "captureInvalidTransitions": true, "captureDetents": true, "captureButtonDurations": true },
+    "potentiometerTrace": { "enabled": false, "reportIntervalMs": 200, "captureRawAdc": true, "captureMillivolts": true, "captureFilteredPercent": true, "captureAppliedPercent": true },
+    "audioTrace": { "enabled": false, "captureGateTransitions": true, "captureUnderruns": true },
+    "networkTrace": { "enabled": false, "includeBssidSelection": true, "includeRssi": true, "includeReconnectState": true, "includeCertificateProbeState": false },
+    "healthReporting": { "heapSummary": false, "taskStacks": false, "queueDrops": true, "traceDrops": true },
+    "selfTests": { "pkcs12Fixtures": false }
+  }
+}

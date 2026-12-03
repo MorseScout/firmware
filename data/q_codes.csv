@@ -1,0 +1,87 @@
+q_code,meaning,is_common
+QRA?,What is the name (or call sign) of your station?,TRUE
+QRA,The name (or call sign) of your station is _.,TRUE
+QRG?,What is my exact frequency (or that of)?,FALSE
+QRG,Your exact frequency is_ KHz/Mhz.,FALSE
+QRH?,Does my frequency vary?,FALSE
+QRH,Your frequency varies.,FALSE
+QRI?,How is the tone of my transmission?,FALSE
+QRI,The tone of your transmissions is (1-3),FALSE
+QRJ?,Are you receiving me badly?,FALSE
+QRJ,I cannot receive you. Your signals are too weak.,FALSE
+QRK?,What is the intelligibility of my signals?,TRUE
+QRK,The intelligibility of your signals is (1-5),TRUE
+QRL?,Are you busy?,TRUE
+QRL,I am busy (with ___ ). Please do not interfere.,TRUE
+QRM?,Is my transmission being interfered with?,TRUE
+QRM,Your transmission is being interfered with (1-5),TRUE
+QRN?,Are you troubled with static?,TRUE
+QRN,I am troubled with static by (1-5),TRUE
+QRO?,Should I increase power?,TRUE
+QRO,Increase power.,TRUE
+QRP?,Should I decrease power?,TRUE
+QRP,Decrease power.,TRUE
+QRQ?,Should I send faster?,TRUE
+QRQ,Send faster ( _ WPM).,TRUE
+QRS?,Should I send slower?,TRUE
+QRS,Send more slowly ( _ WPM).,TRUE
+QRSS?,Should I send very slow?,TRUE
+QRSS,Send very slow.,TRUE
+QRT?,Should I stop sending?,TRUE
+QRT,I will stop sending.,TRUE
+QRU?,Have you anything for me?,FALSE
+QRU,I have nothing for you.,FALSE
+QRV?,Are you ready?,TRUE
+QRV,I am ready.,TRUE
+QRW?,Should I inform_ that you are calling on_ kHz?,FALSE
+QRW,Please inform _ that I am calling on _ kHz.,FALSE
+QRX?,Should I standby? When will you call me again?,TRUE
+QRX,I will call you again at _ hours (on _ kHz).,TRUE
+QRY?,What number is my turn?,FALSE
+QRY,Your turn is number _,FALSE
+QRZ?,Who is calling me?,TRUE
+QRZ,You are being called by _,TRUE
+QSA?,What is the strength of my signals?,FALSE
+QSA,The strength of your signals is (1-5),FALSE
+QSB?,Are my signals fading?,TRUE
+QSB,Your signals are fading.,TRUE
+QSD?,Is my keying defective?,TRUE
+QSD,Your keying is defective.,TRUE
+QSG?,Should I send _ messages at a time?,FALSE
+QSG,Send _ messages at a time.,FALSE
+QSK?,Can you hear me between your signals?,TRUE
+QSK,I can hear you between my signals,TRUE
+QSL?,Did you copy my message?,TRUE
+QSL,I copied your message.,TRUE
+QSM?,Should I repeat the last message I sent you?,FALSE
+QSM,Repeat the last message you sent me.,FALSE
+QSN?,Did you hear me (or _ ) on _ kHz?,FALSE
+QSN,I heard you (or _ ) on_ kHz.,FALSE
+QSO?,Can you communicate with _ direct or by relay?,TRUE
+QSO,I can communicate with _ directly or by relay,TRUE
+QSP?,Will you relay to _ ?,FALSE
+QSP,I will relay to _.,FALSE
+QSS?,What working frequency will you use?,FALSE
+QSS,I will use ___ kHz.,FALSE
+QSU?,Should I send on this frequency (or on _ kHz)?,FALSE
+QSU,Send on this frequency (or _ kHz).,FALSE
+QSV?,Should I send a series of Vs on this frequency?,FALSE
+QSV,Send a series of Vs on this frequency.,FALSE
+QSW?,Will you send on this frequency?,FALSE
+QSW,I will send on this frequency (or on _ kHz).,FALSE
+QSX?,Will you listen to _ on _ kHz?,FALSE
+QSX,I am listening to _ on _ kHz.,FALSE
+QSY?,Should I change my tx to another frequency?,TRUE
+QSY,Change your tx to another frequency,TRUE
+QSZ?,Should I send each word more than once?,FALSE
+QSZ,Send each word or group _ times.,FALSE
+QTA?,Should I cancel message number_ ?,FALSE
+QTA,Cancel message number_ ,FALSE
+QTB?,Do you agree with my counting of words?,FALSE
+QTB,I do not agree with your counting of words,FALSE
+QTC?,How many messages have you to send?,TRUE
+QTC,I have _ messages for you.,TRUE
+QTH?,What is your location?,TRUE
+QTH,My location is _,TRUE
+QTR?,What is the correct time?,TRUE
+QTR,The correct time is _ hours.,TRUE

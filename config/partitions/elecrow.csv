@@ -1,0 +1,11 @@
+# Elecrow V1.1, 16 MiB. Plaintext development storage; table at 0xC000.
+# Name,Type,SubType,Offset,Size,Flags
+nvs,data,nvs,0xD000,0x6000,
+phy_init,data,phy,0x13000,0x1000,
+# Browser-based serial flashing replaces the application directly; wireless
+# OTA is not supported on this profile. Keep the app at 0x20000 so existing
+# web-flashing releases can migrate without moving any persistent data.
+factory,app,factory,0x20000,0xD00000,
+storage,data,fat,0xD20000,0x40000,
+sanotts,data,0x40,0xD60000,0x249000,
+nvs_eap,data,nvs,0xFC0000,0x40000,

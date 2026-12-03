@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "presets": [
+    {
+      "id": 1,
+      "sidetonePresetId": "sine",
+      "frequencyHz": 400
+    },
+    {
+      "id": 2,
+      "sidetonePresetId": "sine",
+      "frequencyHz": 500
+    },
+    {
+      "id": 3,
+      "sidetonePresetId": "sine",
+      "frequencyHz": 800
+    },
+    {
+      "id": 4,
+      "sidetonePresetId": "tubesoft",
+      "frequencyHz": 300
+    },
+    {
+      "id": 5,
+      "sidetonePresetId": "tubesoft",
+      "frequencyHz": 500
+    },
+    {
+      "id": 6,
+      "sidetonePresetId": "tubesoft",
+      "frequencyHz": 800
+    },
+    {
+      "id": 7,
+      "sidetonePresetId": "tubesoft",
+      "frequencyHz": 900
+    },
+    {
+      "id": 8,
+      "sidetonePresetId": "tentech",
+      "frequencyHz": 350
+    },
+    {
+      "id": 9,
+      "sidetonePresetId": "tentech",
+      "frequencyHz": 470
+    },
+    {
+      "id": 10,
+      "sidetonePresetId": "tentech",
+      "frequencyHz": 650
+    },
+    {
+      "id": 11,
+      "sidetonePresetId": "yaesu",
+      "frequencyHz": 200
+    },
+    {
+      "id": 12,
+      "sidetonePresetId": "yaesu",
+      "frequencyHz": 350
+    },
+    {
+      "id": 13,
+      "sidetonePresetId": "yaesu",
+      "frequencyHz": 650
+    },
+    {
+      "id": 14,
+      "sidetonePresetId": "vintage",
+      "frequencyHz": 250
+    },
+    {
+      "id": 15,
+      "sidetonePresetId": "vintage",
+      "frequencyHz": 450
+    },
+    {
+      "id": 16,
+      "sidetonePresetId": "vintage",
+      "frequencyHz": 800
+    },
+    {
+      "id": 17,
+      "sidetonePresetId": "chicken",
+      "frequencyHz": 450
+    }
+  ]
+}

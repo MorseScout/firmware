@@ -1,0 +1,151 @@
+abbreviation,meaning,is_common
+AA,All after,false
+AB,All before,false
+ABT,About,true
+ADEE,Addressee,false
+ADR,Address,false
+AGN,Again,true
+AM,Amplitude Modulation,false
+ANT,Antenna,true
+BCI,Broadcast Interference,false
+BCL,Broadcast Listener,false
+BCNU,Be seeing you,true
+BK,"Break, Break in",true
+BN,All between; Been,false
+BT,Separation (break) between addr and text,false
+BTR,Better,false
+BUG,Semi-Automatic key,false
+B4,Before,true
+C,"Yes, Correct",true
+CFM,Confirm; I confirm,true
+CK,Check,false
+CKT,Circuit,false
+CL,I am closing my station; Call,true
+CLBK,Callbook,false
+CLD,Called,false
+CLG,Calling,false
+CNT,Can't,false
+CONDX,Conditions,true
+CQ,Calling any station,true
+CU,See you,true
+CUL,See you Later,true
+CUM,Come,false
+CW,Continuous wave,true
+DA,Day,false
+DX,Distance,true
+EL,Element,false
+ES,And,true
+FB,Fine business; excellent,true
+FER,For,true
+FM,Frequency Modulation; From,true
+GA,Good afternoon; Go ahead,true
+GB,Good bye; God bless,true
+GD,Good,true
+GE,Good evening,true
+GESS,Guess,false
+GG,Going,false
+GM,Good morning,true
+GN,Good night,true
+GND,Ground,false
+GUD,Good,true
+GV,Give,false
+VFO,Variable Frequency Oscillator,false
+GVG,Giving,false
+VY,Very,true
+HH,Error in sending,false
+HI,The telegraph laugh,true
+HPE,Hope,true
+HQ,Headquarters,false
+HR,Here; hear,true
+HV,Have,true
+HW,How; How copy?,true
+IMI,Repeat; Say again,false
+INFO,Info,false
+LID,A poor operator,false
+LNG,Long,false
+LTR,Later; letter,false
+LV,Leave,false
+LVG,Leaving,false
+MA,Milliamperes,false
+MILL,Typewriter,false
+MILS,Milliamperes,false
+MSG,Message; Prefix to radiogram,false
+N,"No, Negative, Incorrect, No more",true
+NC,Nothing copied,false
+NIL,Nothing copied; I have nothing,false
+NCS,Net Control Station,false
+ND,Nothing; Doing,false
+NM,No more,false
+NR,Number,true
+NW,Now; I resume transmission,true
+OB,Old boy,false
+OC,Old chap,false
+OM,Old man,true
+OP,Operator,true
+OPR,Operator,false
+OT,Old timer; Old top,false
+PBL,Preamble,false
+PKG,Package,false
+PSE,Please,true
+PT,Point,false
+PWR,Power,true
+PX,Press,false
+R,Received as transmitted; Are; Decimal,true
+RC,Ragchew,true
+RCD,Received,false
+RCVR,Receiver,true
+RE,Concerning; Regarding,false
+REF,Refer to; Referring to; Reference,false
+RFI,Radio frequency interference,false
+RIG,Station equipment,true
+RPT,"Repeat, report",true
+RTTY,Radioteletype,false
+RST,"Readability, strength, tone",true
+RX,"Receive, Receiver",true
+SASE,"Self-addressed, stamped envelope",false
+SED,Said,false
+SEZ,Says,false
+SGD,Signed,false
+SIG,Signal; Signature,true
+SINE,Operator's personal initials or nickname,false
+SKED,Schedule,true
+SRI,Sorry,true
+SS,Sweepstakes,false
+TMW,Tomorrow,true
+TKS,Thanks,true
+TNX,Thanks,true
+TR,Transmit,false
+T/R,Transmit/Receive,false
+TRIX,Tricks,false
+TT,That,false
+TTS,That is,false
+TU,Thank you,true
+TVI,Television interference,false
+TX,Transmitter; Transmit,true
+TXT,Text,false
+U,You,true
+UR,Your; Your're,true
+URS,Yours,false
+VFB,Very fun business,false
+W,Watts,true
+WA,Word after,false
+WB,Word before,false
+WD,Word,false
+WDS,Words,false
+WID,With,false
+WKD,Worked,true
+WKG,Working,false
+WL,Well; will,false
+WPM,Words Per Minute,false
+WRD,Word,false
+WUD,Would,false
+WX,Weather,true
+XCVR,Transceiver,true
+XMTR,Transmitter,true
+XTAL,Crystal,false
+XYL,Wife,true
+YL,Young lady,true
+YR,Year,false
+30,I have no more to send,false
+73,Best regards,true
+88,Love and kisses,true

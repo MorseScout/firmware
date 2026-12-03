@@ -1,0 +1,12 @@
+## Online Room spike (ticket 13).
+## The dependency is unconditional for the reason given in
+## components/usb_link/idf_component.yml: every build directory must resolve
+## the same dependencies.lock and managed_components/. Only the -OnlineRoom
+## development build compiles code that calls the client.
+dependencies:
+  idf:
+    version: ">=6.0.0"
+  espressif/esp_websocket_client:
+    version: "^1.5.0"
+  espressif/cjson:
+    version: "1.7.19~2"

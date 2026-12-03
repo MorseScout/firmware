@@ -1,0 +1,148 @@
+set(EEZ_SRCS
+    "ui.c"
+    "screens.c"
+    "images.c"
+    "styles.c"
+    "ui_image_icon_battery_charging.c"
+    "ui_image_icon_3_lines_48x48.c"
+    "ui_image_icon_arrow_down_dark_48x48.c"
+    "ui_image_icon_arrow_down_light_48x48.c"
+    "ui_image_icon_arrow_up_dark_48x48.c"
+    "ui_image_icon_arrow_up_light_48x48.c"
+    "ui_image_icon_receive_colorized_128x128.c"
+    "ui_image_icon_send_colorized_128x128.c"
+    "ui_image_icon_settings_colorized_128x128.c"
+    "ui_image_icon_yes_48x48.c"
+    "ui_image_icon_yes_96x96.c"
+    "ui_image_icon_no_96x96.c"
+    "ui_image_icon_title_send.c"
+    "ui_image_icon_title_send_dark.c"
+    "ui_image_icon_title_receive.c"
+    "ui_image_icon_title_receive_dark.c"
+    "ui_image_icon_hand.c"
+    "ui_font_roboto_mono_bold_38.c"
+    "ui_font_roboto_mono_bold_28.c"
+    "ui_font_roboto_semi_condensed_regular_26.c"
+    "ui_font_roboto_semi_condensed_regular_38.c"
+    "ui_image_icon_battery_1.c"
+    "ui_image_icon_battery_2.c"
+    "ui_image_icon_battery_3.c"
+    "ui_image_icon_battery_4.c"
+    "ui_image_icon_battery_1_dark.c"
+    "ui_image_icon_battery_2_dark.c"
+    "ui_image_icon_battery_3_dark.c"
+    "ui_image_icon_battery_4_dark.c"
+    "ui_image_icon_battery_charging_dark.c"
+    "ui_image_icon_wifi_off.c"
+    "ui_image_icon_wifi_off_dark.c"
+    "ui_image_icon_title_home.c"
+    "ui_image_icon_title_home_dark.c"
+    "ui_image_icon_title_settings_dark.c"
+    "ui_image_icon_yes.c"
+    "ui_image_icon_yes_disabled.c"
+    "ui_image_icon_no.c"
+    "ui_image_icon_back.c"
+    "ui_image_icon_back_dark.c"
+    "ui_image_icon_home.c"
+    "ui_image_icon_arrow_down_dark.c"
+    "ui_image_icon_arrow_down_light.c"
+    "ui_image_icon_arrow_up_dark.c"
+    "ui_image_icon_arrow_up_light.c"
+    "ui_image_icon_3_lines.c"
+    "ui_image_icon_arrow_down_disabled.c"
+    "ui_image_icon_arrow_up_disabled.c"
+    "ui_image_icon_repeat.c"
+    "ui_image_icon_wifi_1.c"
+    "ui_image_icon_wifi_1_dark.c"
+    "ui_image_icon_wifi_2.c"
+    "ui_image_icon_wifi_2_dark.c"
+    "ui_image_icon_wifi_3.c"
+    "ui_image_icon_wifi_3_dark.c"
+    "ui_image_icon_wifi_error.c"
+    "ui_image_icon_wifi_error_dark.c"
+    "ui_image_icon_eye.c"
+    "ui_image_icon_eye_crossed.c"
+    "ui_image_icon_folder.c"
+    "ui_image_icon_document.c"
+    "ui_image_icon_folder_up.c"
+    "ui_image_icon_checkmark_square.c"
+    "ui_image_icon_chevron_right.c"
+    "ui_image_icon_sd_card.c"
+    "ui_image_icon_connect.c"
+    "ui_image_icon_replay.c"
+    "ui_image_icon_book.c"
+    "ui_image_icon_ear.c"
+    "ui_image_icon_check.c"
+    "ui_image_icon_wrench.c"
+    "ui_image_icon_mute.c"
+    "ui_image_icon_unmute.c"
+    "ui_image_icon_talking.c"
+    "ui_image_icon_talking_disabled.c"
+    "ui_image_icon_shuffle.c"
+    "ui_image_icon_arrow_back_one.c"
+    "ui_image_icon_arrow_back_two.c"
+    "ui_image_icon_arrow_forward_one.c"
+    "ui_image_icon_arrow_forward_two.c"
+    "ui_image_icon_pause.c"
+    "ui_image_icon_play.c"
+    "ui_image_icon_delete_left.c"
+    "ui_image_board_outline.c"
+
+    "ui_image_icon_arrow_cw_green.c"
+    "ui_image_icon_arrow_cw_grey.c"
+    "ui_image_icon_arrow_cw_yellow.c"
+    "ui_image_icon_arrow_ccw_green.c"
+    "ui_image_icon_arrow_ccw_grey.c"
+    "ui_image_icon_arrow_ccw_yellow.c"
+    "ui_image_icon_activity_talk.c"
+    "ui_image_icon_activity_send.c"
+    "ui_image_icon_activity_receive.c"
+    "ui_image_icon_moon_stars.c"
+    "ui_image_icon_sun_dark.c"
+    "ui_image_icon_lock.c"
+    "ui_image_icon_lock_disabled.c"
+    )
+
+set(FIRMWARE_VERSION_HEADER "${CMAKE_BINARY_DIR}/generated/firmware_version.h")
+set(FIRMWARE_FINGERPRINT_FILE "${PROJECT_DIR}/firmware-version.fingerprint")
+
+idf_component_register(
+    SRCS            "ui_events.c" "ui_app.c" "ui_keyboard.c" "ui_palette.c" "ui_color_theme.c"
+                    "copy_call_weights.c"
+                    "station_profile.c"
+                    "qso_game_settings.c"
+                    "receive_words_lists.c"
+                    "storage_entry_policy.c"
+                    "runtime_ui_contracts.c"
+                    "ui_startup_animation.c" ${EEZ_SRCS}
+    INCLUDE_DIRS    "include"
+    PRIV_INCLUDE_DIRS "."
+    REQUIRES        board_support driver
+    # usb_link compiles to nothing outside Elecrow builds.
+    PRIV_REQUIRES   esp_timer esp_hw_support esp_app_format nvs_flash vfs usb_link
+)
+
+if(MORSESCOUT_C6_TEST_RELEASE AND NOT CMAKE_SCRIPT_MODE_FILE)
+    # Acceptance pairs must keep their identity across rebuilds/reinstalls.
+    # Never advance the normal release counter from an acceptance build.
+    configure_file("${PROJECT_DIR}/cmake/c6_test_firmware_version.h.in"
+                   "${FIRMWARE_VERSION_HEADER}" @ONLY)
+    target_include_directories(${COMPONENT_LIB} PRIVATE "${CMAKE_BINARY_DIR}/generated")
+elseif(NOT CMAKE_SCRIPT_MODE_FILE)
+    add_custom_target(update_firmware_version ALL
+        COMMAND "${CMAKE_COMMAND}"
+                "-DVERSION_FILE=${PROJECT_DIR}/version.txt"
+                "-DHEADER_FILE=${FIRMWARE_VERSION_HEADER}"
+                "-DFINGERPRINT_FILE=${FIRMWARE_FINGERPRINT_FILE}"
+                "-DSOURCE_DIR=${PROJECT_DIR}"
+                "-DBOARD_PROFILE=${BOARD_PROFILE}"
+                -P "${PROJECT_DIR}/cmake/update_firmware_version.cmake"
+        BYPRODUCTS "${FIRMWARE_VERSION_HEADER}"
+        COMMENT "Checking firmware fingerprint and generating display version"
+        VERBATIM)
+    add_dependencies(${COMPONENT_LIB} update_firmware_version)
+    target_include_directories(${COMPONENT_LIB} PRIVATE
+        "${CMAKE_BINARY_DIR}/generated")
+    set_source_files_properties("ui_startup_animation.c" PROPERTIES
+        OBJECT_DEPENDS "${FIRMWARE_VERSION_HEADER}")
+endif()

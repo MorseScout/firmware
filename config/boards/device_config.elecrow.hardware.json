@@ -1,0 +1,14 @@
+{
+  "board": { "id": "elecrow-crowpanel-p4-7-v1.1", "ioRevision": "custom-io-v1" },
+  "hardware": {
+    "keyInputs": [
+      { "id": "input1", "tipGpio": 27, "ringGpio": 28, "activeLow": true, "pullMode": "internal-up" },
+      { "id": "input2", "tipGpio": 5, "ringGpio": 25, "activeLow": true, "pullMode": "internal-up" },
+      { "id": "input3", "tipGpio": 3, "ringGpio": 4, "activeLow": true, "pullMode": "internal-up" }
+    ],
+    "encoder": { "aGpio": 50, "bGpio": 51, "buttonGpio": 52, "activeLow": true, "pullMode": "internal-up" },
+    "volumePotentiometer": { "gpio": 49, "adcUnit": 2, "adcChannel": 0, "attenuationDb": 12, "invert": false },
+    "sleepWakeButton": { "gpio": 2, "activeLow": true, "pullMode": "none" },
+    "accessoryInputs": []
+  }
+}
